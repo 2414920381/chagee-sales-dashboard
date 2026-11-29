@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="dashboard-runtime" content="api">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#73313d">
+  <meta name="description" content="霸王茶姬销售经营数据分析平台：营收趋势、门店分布、地区热力图与公开披露数据查询。">
+  <title>霸王茶姬 · 销售数据分析平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2373313d'/%3E%3Cpath d='M18 45C15 24 28 13 48 14c1 20-11 34-30 31Zm2-1 22-23' fill='none' stroke='%23f7eddd' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/orders.css">
+  <script src="vendor/echarts.min.js" defer></script>
+  <script src="js/charts.js" defer></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2 6 2v16l-6-2-6 2-6-2-6 2V5Z"/><path d="M9 3v16M15 5v16"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 6a8 8 0 0 1 13 3M5 15a8 8 0 0 0 13 3"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 14l4-5 4 3 5-7"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-7h14l2 7M3 10c1 3 4 3 5 0 1 3 4 3 5 0 1 3 4 3 5 0 1 3 3 2 3 0M9 21v-7h6v7"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 6h14l-2 15H7L5 6ZM4 3h16M12 3V1M8 11h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M7 26C4 12 14 5 27 5c1 14-7 23-20 21Zm0 0L22 11"/></symbol>
+  </svg>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="霸王茶姬销售分析首页"><span class="brand-mark"><svg><use href="#i-leaf"/></svg></span><span><strong>霸王茶姬</strong><small>CHAGEE ANALYTICS</small></span></a>
+    <nav aria-label="主导航">
+      <a class="nav-link active" href="#overview"><svg><use href="#i-grid"/></svg>经营总览</a>
+      <a class="nav-link" href="#geography"><svg><use href="#i-map"/></svg>地域分析</a>
+      <a class="nav-link" href="#details"><svg><use href="#i-table"/></svg>数据明细</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <button class="nav-link source-trigger" type="button"><svg><use href="#i-info"/></svg>指标口径与来源</button>
+    <div class="sidebar-bottom"><div class="tea-illustration" aria-hidden="true"><svg viewBox="0 0 160 120"><path d="M40 28h80l-9 77H49Z"/><path d="M35 20h90M31 28h98M79 20V4"/><path d="M68 72c-3-17 8-25 26-25 0 17-8 28-26 25Zm0 0 18-18"/></svg></div><span class="connection"><i></i><span id="connection-label">正在连接数据</span></span><small id="source-count">经营披露数据</small></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><div class="breadcrumb">数据工作台<span>/</span><strong>销售分析</strong></div><div class="topbar-right"><span class="disclosure-tag"><i></i>公开披露数据</span><a class="demo-nav" href="orders.html">模拟订单分析 ↗</a></div></header>
+    <main id="overview">
+      <div class="page-heading"><div><h1>销售经营总览<span class="title-dot"></span></h1></div><button class="button button-primary" id="export-button" type="button"><svg><use href="#i-download"/></svg>导出当前数据</button></div>
+      <section class="filterbar" aria-label="数据筛选"><div class="filter-field"><label for="period-filter">统计期间</label><select id="period-filter" disabled><option>加载中…</option></select></div><div class="filter-field"><label for="region-filter">地区范围</label><select id="region-filter" disabled><option>全球</option></select></div><div class="filter-field"><label for="mode-filter">经营模式</label><select id="mode-filter" disabled><option>全部模式</option></select></div><button id="reset-button" class="reset-button" type="button"><svg><use href="#i-refresh"/></svg>重置筛选</button><div class="period-caption" id="period-caption">正在读取已披露期间</div></section>
+      <div id="load-error" class="load-error" role="alert" hidden></div>
+      <div id="dashboard-content" aria-busy="true">
+        <section class="kpi-grid" aria-label="核心经营指标">
+          <article class="kpi-card featured" data-kpi="revenue"><div class="kpi-label">营业收入 <svg><use href="#i-money"/></svg></div><div class="kpi-main"><strong>—</strong><span>亿元</span></div><div class="kpi-foot"><span>正在加载</span></div><div class="kpi-spark" id="spark-revenue" aria-hidden="true"></div></article>
+          <article class="kpi-card" data-kpi="gmv"><div class="kpi-label">终端销售额 GMV <svg><use href="#i-chart"/></svg></div><div class="kpi-main"><strong>—</strong><span>亿元</span></div><div class="kpi-foot"><span>正在加载</span></div><div class="kpi-spark" id="spark-gmv" aria-hidden="true"></div></article>
+          <article class="kpi-card" data-kpi="stores"><div class="kpi-label">期末门店总数 <svg><use href="#i-store"/></svg></div><div class="kpi-main"><strong>—</strong><span>家</span></div><div class="kpi-foot"><span>正在加载</span></div><div class="kpi-spark" id="spark-stores" aria-hidden="true"></div></article>
+          <article class="kpi-card" data-kpi="volume"><div class="kpi-label">总销量 <svg><use href="#i-cup"/></svg></div><div class="kpi-main"><strong class="missing-value">未披露</strong><span>杯</span></div><div class="kpi-foot muted"><span>源数据未提供全品牌杯量</span></div><div class="missing-decoration" aria-hidden="true">· · · · ·</div></article>
+        </section>
+        <div class="analysis-grid">
+          <section class="panel map-panel" id="geography"><div class="panel-heading"><div><h2>地域经营热力图 <span class="small-tag">中国</span></h2><p id="map-period-label">公司披露地区口径</p></div><select id="map-metric" class="compact-select" aria-label="热力图指标"><option value="stores">期末门店数</option><option value="avg_gmv">单店月均 GMV</option></select></div><div class="map-body"><div id="china-map" class="map-chart" role="img" aria-label="按公司地区分组着色的中国经营热力图"></div><div class="map-empty" id="map-empty" hidden><strong>本期暂无地区披露</strong><span>可切换至 2025 年第 4 季度查看地域数据</span></div><button id="map-reset" class="map-reset" type="button" title="还原地图缩放" aria-label="还原地图缩放">↺</button></div><div class="map-footnote"><svg><use href="#i-info"/></svg><span>按公司地区分组着色，同色省份共享区域值，并非省级数据。点击地区可查看明细。</span></div></section>
+          <section class="panel trend-panel"><div class="panel-heading"><div><h2>经营趋势</h2><p id="trend-scope">同口径历史表现</p></div><svg class="panel-icon"><use href="#i-chart"/></svg></div><div class="segmented" id="trend-metrics" aria-label="趋势指标"><button type="button" class="selected" data-metric="revenue" aria-pressed="true">营业收入</button><button type="button" data-metric="gmv" aria-pressed="false">GMV</button><button type="button" data-metric="net_profit" aria-pressed="false">净利润</button></div><div class="trend-highlight"><strong id="trend-value">—</strong><span id="trend-value-unit">亿元</span><small id="trend-comparison"></small></div><div id="trend-chart" class="trend-chart" role="img" aria-label="经营指标历史趋势图"></div><div class="chart-caption" id="trend-note">季度数据与年度数据分别展示</div></section>
+        </div>
+        <div class="secondary-grid"><section class="panel ranking-panel"><div class="panel-heading"><div><h2>地区经营对比</h2><p id="region-ranking-subtitle">与热力图同期间、同经营模式</p></div><span class="small-tag" id="ranking-unit">家</span></div><div id="region-ranking" class="region-ranking"></div><div class="chart-caption">区域均值不可相加；缺失值保留为空。</div></section><section class="panel composition-panel"><div class="panel-heading"><div><h2>营收结构</h2><p id="composition-scope">加盟与直营业务收入</p></div><span class="small-tag">同期间</span></div><div class="composition-content"><div id="composition-chart" class="composition-chart" role="img" aria-label="营业收入业务结构环形图"></div><div id="composition-legend" class="composition-legend"></div></div></section></div>
+        <section class="panel records-panel" id="details"><div class="panel-heading"><div><h2>披露数据明细 <span id="record-count" class="record-count">0</span></h2><p id="records-scope-note">当前筛选的披露记录，支持追溯</p></div><div class="records-controls"><select id="record-scope" class="compact-select" aria-label="明细范围"><option value="selected">当前筛选</option><option value="all">全部原始记录</option></select><label class="search-field"><svg><use href="#i-search"/></svg><input id="record-search" type="search" placeholder="搜索指标、地区、年份或记录ID" aria-label="搜索披露数据"></label></div></div><div class="table-wrap"><table><thead><tr><th>指标名称</th><th>地区 / 模式</th><th>披露期间</th><th class="number-cell">数值</th><th>单位</th><th>数据状态</th><th>来源</th></tr></thead><tbody id="records-body"><tr><td colspan="7" class="empty-table">正在读取数据…</td></tr></tbody></table></div><div class="table-footer"><span id="pagination-label">—</span><div class="pagination"><button id="previous-page" type="button" aria-label="上一页">‹</button><span id="page-number">1 / 1</span><button id="next-page" type="button" aria-label="下一页">›</button></div></div></section>
+      </div>
+      <footer class="page-footer"><span>CHAGEE · 销售数据分析平台</span><button class="source-trigger" type="button">指标定义与数据来源 <span>↗</span></button></footer>
+    </main>
+  </div>
+  <dialog id="sources-dialog" aria-labelledby="sources-title"><div class="dialog-header"><div><h2 id="sources-title">指标口径与数据来源</h2></div><button id="close-sources" class="icon-button" type="button" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div><div id="sources-content" class="sources-content"></div><div class="dialog-footer"><button id="confirm-sources" class="button button-primary" type="button">我知道了</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

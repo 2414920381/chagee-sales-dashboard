@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dashboard-runtime" content="api">
+  <meta name="description" content="霸王茶姬销量分析练习，使用明确标注的模拟订单数据。">
+  <title>模拟订单分析 · 霸王茶姬销量可视化</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2373313d'/%3E%3Cpath d='M18 45C15 24 28 13 48 14c1 20-11 34-30 31Zm2-1 22-23' fill='none' stroke='%23f7eddd' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/orders.css">
+  <script src="vendor/echarts.min.js" defer></script>
+  <script src="js/orders.js" defer></script>
+</head>
+<body class="orders-page">
+  <header class="orders-header">
+    <div class="orders-header-inner">
+      <a class="orders-brand" href="index.html">霸王茶姬 <span>销量可视化</span></a>
+      <nav aria-label="数据页面">
+        <a href="index.html">公开经营披露</a>
+        <a href="orders.html" aria-current="page">模拟订单分析</a>
+      </nav>
+    </div>
+  </header>
+  <main class="orders-main">
+    <div class="orders-title">
+      <div><h1>模拟订单分析</h1><p>固定随机种子生成的教学样本。城市、产品、销售表现和活动数据仅用于演示。</p></div>
+    </div>
+    <section class="filterbar orders-filter" aria-label="订单筛选">
+      <div class="filter-field"><label for="order-year">统计年份</label><select id="order-year" disabled><option>加载中</option></select></div>
+      <div class="filter-field"><label for="order-city">城市</label><select id="order-city" disabled><option value="">全部城市</option></select></div>
+      <div class="period-caption" id="orders-status" role="status"></div>
+    </section>
+    <p id="orders-error" class="load-error" role="alert" hidden></p>
+    <div id="orders-results" aria-busy="true">
+      <section class="kpi-grid orders-kpis" aria-label="订单总览">
+        <article class="kpi-card featured"><div class="kpi-label">实付销售额</div><div class="kpi-main"><strong id="order-value">—</strong><span>元</span></div><p class="kpi-foot">样本订单的折后实付金额</p></article>
+        <article class="kpi-card"><div class="kpi-label">销售杯数</div><div class="kpi-main"><strong id="order-cups">—</strong><span>杯</span></div></article>
+        <article class="kpi-card"><div class="kpi-label">订单量</div><div class="kpi-main"><strong id="order-count">—</strong><span>笔</span></div></article>
+        <article class="kpi-card"><div class="kpi-label">会员订单占比</div><div class="kpi-main"><strong id="order-members">—</strong><span>%</span></div><p class="kpi-foot">会员订单数 ÷ 订单总数</p></article>
+      </section>
+      <section class="panel order-panel order-wide">
+        <div class="panel-heading"><div><h2>月度销量与销售额</h2><p>折后实付金额与销售杯数</p></div></div>
+        <div class="order-chart" id="order-monthly" role="img" aria-label="月度销量与销售额"></div>
+      </section>
+      <div class="orders-grid">
+        <section class="panel order-panel"><div class="panel-heading"><h2>单品销量排名</h2></div><div class="order-chart" id="order-products" role="img" aria-label="单品销量排名"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><h2>产品类别销量占比</h2></div><div class="order-chart" id="order-categories" role="img" aria-label="产品类别销量占比"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><h2>城市销售额排名</h2></div><div class="order-chart order-tall" id="order-cities" role="img" aria-label="城市销售额排名"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><h2>季节销量对比</h2></div><div class="order-chart order-tall" id="order-seasons" role="img" aria-label="季节销量对比"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><h2>不同天气的单均销量</h2></div><div class="order-chart" id="order-weather" role="img" aria-label="不同天气的单均销量"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><h2>活动期间的单均销量</h2></div><div class="order-chart" id="order-campaigns" role="img" aria-label="活动期间的单均销量"></div></section>
+      </div>
+      <section class="panel order-panel order-wide">
+        <div class="panel-heading"><div><h2>城市 × 单品销量热力图</h2><p>颜色深浅表示每个城市内各饮品的总杯数</p></div></div>
+        <div class="order-heat-scroll"><div class="order-chart order-heat" id="order-heatmap" role="img" aria-label="城市和单品销量热力图"></div></div>
+      </section>
+      <div class="orders-grid">
+        <section class="panel order-panel"><div class="panel-heading"><div><h2>节假日与平日对比</h2><p>节假日按模拟样本日历标记</p></div></div><div class="order-chart" id="order-day_types" role="img" aria-label="节假日与平日的单均杯数和单均金额"></div></section>
+        <section class="panel order-panel"><div class="panel-heading"><div><h2>折扣率与订单表现</h2><p>按实付金额占标价的比例分组</p></div></div><div class="order-chart" id="order-discounts" role="img" aria-label="不同折扣分组的单均杯数和实付销售额"></div></section>
+      </div>
+      <footer class="page-footer"><span>教学模拟样本</span><a href="index.html">查看公开经营披露</a></footer>
+    </div>
+  </main>
+</body>
+</html>

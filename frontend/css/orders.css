@@ -1,0 +1,35 @@
+.orders-header { background: #fff; border-bottom: 1px solid var(--line); }
+.orders-header-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 67px; padding: 0 26px; max-width: 1420px; margin: 0 auto; }
+.orders-brand { color: var(--wine); font-size: 18px; font-weight: 700; white-space: nowrap; }
+.orders-brand span { color: #746c65; font-size: 12px; font-weight: 500; padding-left: 7px; }
+.orders-header nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.orders-header nav a { color: #716660; padding: 8px 11px; border-radius: 5px; font-size: 12px; }
+.orders-header nav a[aria-current] { background: var(--wine-light); color: var(--wine); font-weight: 600; }
+.orders-main { max-width: 1420px; }
+.orders-title { margin-bottom: 19px; }
+.orders-title p { color: #756b63; margin: 8px 0 0; line-height: 1.65; }
+.orders-filter .filter-field:first-child select { min-width: 105px; }
+.orders-filter .period-caption { color: #756b63; }
+.orders-kpis .kpi-main strong { font-size: clamp(22px, 3vw, 32px); }
+.orders-kpis .kpi-foot { max-width: none; }
+.orders-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.order-panel .panel-heading h2 { font-size: 15px; }
+.order-panel .panel-heading p { color: #756b63; }
+.order-wide { margin-bottom: 18px; }
+.order-chart { height: 294px; width: 100%; }
+.order-tall { height: 350px; }
+.order-heat { height: 400px; min-width: 590px; }
+.order-heat-scroll { overflow-x: auto; }
+#orders-results[aria-busy="true"] { opacity: .58; }
+.demo-nav { white-space: nowrap; color: var(--wine); font-weight: 600; }
+.demo-nav:hover { text-decoration: underline; }
+@media (max-width: 740px) {
+  .orders-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 530px) {
+  .orders-header-inner { gap: 7px; padding: 0 14px; min-height: 56px; }
+  .orders-brand { font-size: 15px; }
+  .orders-brand span { display: none; }
+  .orders-header nav a { font-size: 11px; padding: 7px 5px; }
+  .orders-kpis .kpi-main strong { font-size: 20px; }
+}
